@@ -179,5 +179,46 @@ class DateRange(BaseModel):
         if values.start_date >= values.end_date:
             raise ValueError("End date must be after the start date")
         return values
+
+
+# Nested models in pydantic
+from typing import List, Optional
+from pydantic import BaseModel
+
+class Address(BaseModel):
+    street: str
+    city: str
+    postal_code: str
     
+class User(BaseModel):
+    id_1: int
+    name: str
+    address: Address
+
+address = Address(
+    street = "123",
+    city = "Mumbai",
+    postal_code = "123123",
+)
+
+user = User(
+    id_1 = 1,
+    name = "Girish",
+    address = address
+)
+
+# The below could be used, but not necessary
+# user_data = {
+#     "id_1": 1,
+#     "name": "Girish",
+#     "address": {
+#         "street": "123",
+#         "city": "Mumbai",
+#         "postal_code": "123123"
+#     }
+# }
+
+print(user.name)  # Girish
+print(user.address.postal_code)  # 123123
+
 
